@@ -256,7 +256,7 @@ function vHoy(){const t=today(),list=turnosDe(t),ahora=nowHM();
  const man=turnosDe(addD(t,1));
  const tars=vis('tar').filter(x=>!x.hecho&&(!x.fecha||x.fecha<=t)).slice(0,5);
  const p=prox&&(S.pac[prox.pacId]||{});
- return `${backupNote()}<div class="head"><div><h1>${esc(fmtFecha(t))}</h1><p>${list.length?`${list.length} turno${list.length>1?'s':''} hoy`:'Sin turnos para hoy'}</p></div></div>
+ return `<div class="head"><div><h1>${esc(fmtFecha(t))}</h1><p>${list.length?`${list.length} turno${list.length>1?'s':''} hoy`:'Sin turnos para hoy'}</p></div></div>
  <div class="hero"><div class="next">${prox?`<div><div class="lab">${toMin(prox.hora)<=toMin(ahora)?'En curso':'Próximo paciente'}</div><div class="hr">${esc(prox.hora)}</div></div>
  <div><h2>${esc(p.nombre||'Sin paciente')}</h2><p>${esc(prox.trat||'Consulta')}${(prox.os||p.os)?' · '+esc(prox.os||p.os):''}${p.alergias?' · ⚠ '+esc(p.alergias):''}</p></div>`
  :`<div><div class="lab">Próximo paciente</div><div class="hr">—</div></div><div><h2>${list.length?'Terminaste por hoy':'Día libre'}</h2><p>${man.length?`Mañana tenés ${man.length} turno${man.length>1?'s':''}.`:'No hay turnos pendientes.'}</p></div>`}</div>
