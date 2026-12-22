@@ -53,17 +53,17 @@ main{padding:clamp(20px,4vw,48px) max(4vw,16px) 120px;max-width:920px;width:100%
 .tabs{display:none}
 @media(max-width:899px){
  .shell{grid-template-columns:minmax(0,1fr)}.side{display:none}
- .top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--side);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:15}
+ .top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--side);color:#fff;padding:calc(12px + max(env(safe-area-inset-top),var(--sat,0px))) 16px 12px;position:sticky;top:0;z-index:15}
  .top .logo{margin:0;font-size:17px;flex:1;white-space:nowrap;overflow:hidden}
  .top .logo .cname{overflow:hidden;text-overflow:ellipsis}
  .tsync{font-size:12px;color:#cfe8f7;max-width:46%;line-height:1.2;flex:none}
  @media(max-width:430px){.tsync{font-size:0;gap:0}.tsync::before{width:11px;height:11px}}
  .icon{width:44px;height:44px;border:0;border-radius:12px;background:#14407e;display:grid;place-items:center;cursor:pointer}
- .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + max(env(safe-area-inset-bottom),var(--sab,0px)))}
  .tabs .nav{flex-direction:column;gap:2px;justify-content:center;font-size:12px;color:var(--mut);padding:6px 0;min-height:54px;text-align:center}
  .tabs .nav svg{stroke:var(--mut)}.tabs .nav[aria-current=page]{background:var(--soft);color:var(--ink)}.tabs .nav[aria-current=page] svg{stroke:var(--ink)}
- .fab{bottom:calc(84px + env(safe-area-inset-bottom));right:16px;padding:0 18px}
- main{padding-bottom:170px}
+ .fab{bottom:calc(84px + max(env(safe-area-inset-bottom),var(--sab,0px)));right:16px;padding:0 18px}
+ main{padding-bottom:calc(170px + var(--sab,0px))}
 }
 </style>
 <div class="shell">
@@ -154,7 +154,7 @@ main{padding:clamp(20px,4vw,48px) max(4vw,16px) 120px;max-width:920px;width:100%
 <style>
 .ov{position:fixed;inset:0;z-index:40;background:#0b2d5e8c;display:none;align-items:flex-end;justify-content:center;padding:0}
 .ov.on{display:flex}
-.md{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
+.md{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + max(env(safe-area-inset-bottom),var(--sab,0px)))}
 @media(min-width:700px){.ov{align-items:center}.md{border-radius:24px;padding:28px}}
 .md h2{font-size:26px;margin-bottom:16px;display:flex;justify-content:space-between;gap:10px}
 .md form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 12px}
@@ -169,7 +169,7 @@ main{padding:clamp(20px,4vw,48px) max(4vw,16px) 120px;max-width:920px;width:100%
 .kv dt{color:var(--mut);font-size:14px}.kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .close{width:44px;height:44px;border:0;border-radius:12px;background:var(--soft);cursor:pointer;font-size:22px;flex:none}
 .hist{display:grid;gap:6px;margin:8px 0 18px}.hist div{display:flex;justify-content:space-between;gap:10px;font-size:15px;border-bottom:1px solid var(--line);padding:6px 0}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));z-index:50;background:var(--navy);color:#fff;border-radius:14px;padding:10px 12px 10px 18px;display:none;align-items:center;gap:12px;box-shadow:0 8px 24px #0003}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(150px + max(env(safe-area-inset-bottom),var(--sab,0px)));z-index:50;background:var(--navy);color:#fff;border-radius:14px;padding:10px 12px 10px 18px;display:none;align-items:center;gap:12px;box-shadow:0 8px 24px #0003}
 .toast.on{display:flex}.toast button{background:var(--cian);color:#0B2D5E;border:0;border-radius:10px;min-height:38px;padding:0 12px;font-weight:700;cursor:pointer}
 @media(min-width:900px){.toast{bottom:32px}}
 </style>
@@ -364,6 +364,7 @@ function settings(){const ej=Object.values(S.pac).concat(Object.values(S.tur),Ob
  <p>La agenda se guarda solo en este equipo. Guardá una copia seguido (por WhatsApp, Drive o Archivos): sirve si se pierde o se cambia el celular, y para pasar los datos a otro equipo con «Restaurar una copia».</p><p style="font-size:14px;color:var(--mut)">Importante: si borrás el ícono de la app, se borran sus datos.</p>
  <p>Última copia de seguridad: <b>${u?esc(new Date(u).toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'})):'nunca'}</b></p>
  <div class="row"><button class="btn" data-a="backup">Guardar copia</button><button class="btn ghost" data-a="pickRestore">Restaurar una copia</button><button class="btn ghost" data-a="trashView">Papelera${nb?` (${nb})`:''}</button></div>
+ <p style="font-size:13px;color:var(--mut);margin-top:14px">Versión 7</p>
  <input type="file" id="restFile" accept=".json,application/json" hidden>
  ${ej?'<button type="button" class="btn danger" style="margin-top:12px" data-a="unsample">Quitar datos de ejemplo</button>':''}</div>`);status()}
 function unsample(){const items=[];for(const k in COLS)vis(k).filter(x=>x.ej).forEach(x=>items.push([k,x.id]));trash(items,'Datos de ejemplo a la papelera');closeM()}
@@ -437,6 +438,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 view=VIEWS.some(x=>x[0]===location.hash.slice(1))?location.hash.slice(1):'hoy';
 setInterval(()=>{if(view==='hoy'&&!$('#ov').classList.contains('on'))render()},60000);
+(function insets(){const r=document.documentElement,
+  sa=matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches,
+  edge=sa&&/Android/i.test(navigator.userAgent)&&Math.abs(screen.height-window.innerHeight)<10;
+ r.style.setProperty('--sat',edge?'28px':'0px');r.style.setProperty('--sab',edge?'48px':'0px');
+ if(!insets.on){insets.on=1;addEventListener('resize',insets)}})();
 loadLocal();purge();render();status();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
