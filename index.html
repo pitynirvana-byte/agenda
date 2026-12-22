@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="es"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Candela Miranda</title>
 <meta name="theme-color" content="#0B2D5E">
 <link rel="manifest" href="manifest.json">
@@ -10,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Candela Miranda">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -53,8 +54,10 @@ main{padding:clamp(20px,4vw,48px) max(4vw,16px) 120px;max-width:920px;width:100%
 @media(max-width:899px){
  .shell{grid-template-columns:minmax(0,1fr)}.side{display:none}
  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--side);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;position:sticky;top:0;z-index:15}
- .top .logo{margin:0;font-size:17px;flex:1}
- .tsync{font-size:12px;color:#cfe8f7;max-width:46%;line-height:1.2}
+ .top .logo{margin:0;font-size:17px;flex:1;white-space:nowrap;overflow:hidden}
+ .top .logo .cname{overflow:hidden;text-overflow:ellipsis}
+ .tsync{font-size:12px;color:#cfe8f7;max-width:46%;line-height:1.2;flex:none}
+ @media(max-width:430px){.tsync{font-size:0;gap:0}.tsync::before{width:11px;height:11px}}
  .icon{width:44px;height:44px;border:0;border-radius:12px;background:#14407e;display:grid;place-items:center;cursor:pointer}
  .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
  .tabs .nav{flex-direction:column;gap:2px;justify-content:center;font-size:12px;color:var(--mut);padding:6px 0;min-height:54px;text-align:center}
