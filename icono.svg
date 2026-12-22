@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254">
+<defs><clipPath id="lens"><circle cx="754" cy="591" r="246"/></clipPath>
+<clipPath id="lens2"><circle cx="501" cy="591" r="246"/></clipPath></defs>
+<rect width="1254" height="1254" fill="#06235A"/>
+<g transform="translate(627 591) scale(1.0) translate(-627 -591)">
+<circle cx="501" cy="591" r="246" fill="#6CD6F9"/>
+<circle cx="754" cy="591" r="246" fill="#1DDBF1"/>
+<g clip-path="url(#lens2)"><circle cx="754" cy="591" r="246" fill="#22C5EE"/>
+<g clip-path="url(#lens)">
+<path d="M500 560 C505 505 530 474 565 472 C585 471 598 486 627 488 C656 486 669 471 689 472 C724 474 749 505 754 560 L760 840 L494 840 Z" fill="#FFFFFF"/>
+</g></g></g></svg>
